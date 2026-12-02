@@ -1,6 +1,32 @@
 (function () {
   'use strict';
 
+  /* ---- Hell-/Dunkelmodus (Standard: hell) ---- */
+  /* Das gespeicherte Design wird bereits früh in theme-init.js angewendet.
+     Hier nur: Schalter-Zustand synchronisieren, umschalten und speichern. */
+  var THEME_KEY = 'portfolio-theme'; /* muss mit KEY in theme-init.js übereinstimmen */
+  var root = document.documentElement;
+  var themeToggle = document.querySelector('.theme-toggle');
+
+  function storeTheme(theme) {
+    try { window.localStorage.setItem(THEME_KEY, theme); } catch (e) { /* Speichern nicht möglich */ }
+  }
+
+  function syncThemeToggle() {
+    if (themeToggle) themeToggle.setAttribute('aria-pressed', String(root.getAttribute('data-theme') === 'dark'));
+  }
+
+  syncThemeToggle();
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      if (next === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+      syncThemeToggle();
+      storeTheme(next);
+    });
+  }
+
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a'));
