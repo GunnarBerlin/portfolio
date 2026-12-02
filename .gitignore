@@ -1,0 +1,23 @@
+# Original image (7 MB, contains camera metadata)
+IMG_20260903_135115.jpg
+IMG_*.jpg
+IMG_*.jpeg
+*.HEIC
+
+# Internal / source files not needed by the website
+about.md
+CLAUDE.md
+.claude/
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets (precaution)
+.env
+.env.*
+*.pem
+*.key
