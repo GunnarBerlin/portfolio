@@ -1,6 +1,38 @@
 (function () {
   'use strict';
 
+  /* ---- Hell-/Dunkelmodus (Standard: hell) ---- */
+  var THEME_KEY = 'theme';
+  var root = document.documentElement;
+
+  function getStoredTheme() {
+    try { return window.localStorage.getItem(THEME_KEY); } catch (e) { return null; }
+  }
+  function storeTheme(theme) {
+    try { window.localStorage.setItem(THEME_KEY, theme); } catch (e) { /* Speichern nicht möglich */ }
+  }
+
+  var themeToggle = document.querySelector('.theme-toggle');
+
+  function applyTheme(theme) {
+    var dark = theme === 'dark';
+    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', String(dark));
+      themeToggle.setAttribute('aria-label', dark ? 'Hellmodus einschalten' : 'Dunkelmodus einschalten');
+    }
+  }
+
+  applyTheme(getStoredTheme());
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      storeTheme(next);
+    });
+  }
+
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a'));
