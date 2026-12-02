@@ -2,33 +2,27 @@
   'use strict';
 
   /* ---- Hell-/Dunkelmodus (Standard: hell) ---- */
-  var THEME_KEY = 'theme';
+  /* Das gespeicherte Design wird bereits früh in theme-init.js angewendet.
+     Hier nur: Schalter-Zustand synchronisieren, umschalten und speichern. */
+  var THEME_KEY = 'portfolio-theme'; /* muss mit KEY in theme-init.js übereinstimmen */
   var root = document.documentElement;
+  var themeToggle = document.querySelector('.theme-toggle');
 
-  function getStoredTheme() {
-    try { return window.localStorage.getItem(THEME_KEY); } catch (e) { return null; }
-  }
   function storeTheme(theme) {
     try { window.localStorage.setItem(THEME_KEY, theme); } catch (e) { /* Speichern nicht möglich */ }
   }
 
-  var themeToggle = document.querySelector('.theme-toggle');
-
-  function applyTheme(theme) {
-    var dark = theme === 'dark';
-    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
-    if (themeToggle) {
-      themeToggle.setAttribute('aria-pressed', String(dark));
-      themeToggle.setAttribute('aria-label', dark ? 'Hellmodus einschalten' : 'Dunkelmodus einschalten');
-    }
+  function syncThemeToggle() {
+    if (themeToggle) themeToggle.setAttribute('aria-pressed', String(root.getAttribute('data-theme') === 'dark'));
   }
 
-  applyTheme(getStoredTheme());
+  syncThemeToggle();
 
   if (themeToggle) {
     themeToggle.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
+      if (next === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+      syncThemeToggle();
       storeTheme(next);
     });
   }
